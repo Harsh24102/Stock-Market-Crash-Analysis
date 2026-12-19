@@ -8,6 +8,8 @@ An analysis of daily **SENSEX** prices from July 1997 to March 2025 that finds, 
 charts major market crashes using **drawdowns** (the fall from the previous peak), and tests a
 simple **early-warning rule** on the real history.
 
+![Drawdown from previous peak, 1997–2025](docs/drawdown.png)
+
 ## Key results
 
 | Crash | Drawdown first crossed −20 % | Bottom | Deepest drawdown | Warning rule fired |
@@ -18,6 +20,17 @@ simple **early-warning rule** on the real history.
 
 The warning rule fired on 255 of 6,835 trading days. It flagged the 2008 crash early and the
 2020 crash on its first day, but only came late for 1997–98, when the fall was slower.
+
+<table>
+<tr>
+<td><img src="docs/crash_2008.png" alt="SENSEX during the 2008–09 crash, crash period shaded"></td>
+<td><img src="docs/early_warning_signals.png" alt="SENSEX close with early-warning days marked"></td>
+</tr>
+<tr>
+<td align="center"><em>2008–09: from the first −20 % day to the bottom</em></td>
+<td align="center"><em>Days the early-warning rule fired</em></td>
+</tr>
+</table>
 
 ## Method
 
@@ -38,14 +51,15 @@ The warning rule fired on 255 of 6,835 trading days. It flagged the 2008 crash e
 | `Stock Market Crash Analysis.ipynb` | Main notebook with the full analysis and charts (charts are visible on GitHub) |
 | `Stock Market Crash Analysis.py` | Same analysis as a script; charts open in your browser |
 | `Data/sensex.csv` | SENSEX daily prices (Date, Close, High, Low, Open, Volume) |
-| `Getting Started with Stock Market Crash Analysis with Python.docx` | Write-up of the approach |
+| `docs/` | Chart images used in this README |
+| `requirements.txt` | Python dependencies |
 
 ## Run it
 
 ```bash
 git clone https://github.com/Harsh24102/Stock-Market-Crash-Analysis.git
 cd Stock-Market-Crash-Analysis
-pip install pandas numpy plotly jupyter
+pip install -r requirements.txt
 jupyter notebook "Stock Market Crash Analysis.ipynb"
 ```
 
